@@ -1,0 +1,58 @@
+<!-- templates/report.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Research Agent - Report</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Report Header -->
+    <header>
+      <h1>{{ report.query }}</h1>
+      <p class="meta">
+        <em>Created at: {{ report.created_at }}</em>
+      </p>
+    </header>
+
+    <!-- Final Report -->
+    <section class="final-report-section">
+      <h2>Final Report</h2>
+      <div class="final-report">
+        {% if report.final_report %}
+          {{ report.final_report }}
+        {% else %}
+          <p class="empty-state"></p>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- Sources -->
+    <section class="sources">
+      <h2>Sources</h2>
+      {% if report.sources %}
+        <ul class="source-list">
+          {% for src in report.sources %}
+            <li class="source-item">
+              <a href="{{ src.url }}" target="_blank" rel="noopener noreferrer">
+                {{ src.title or src.url }}
+              </a>
+              <div class="source-summary">
+                {{ src.summary or src.note }}
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty-state">No sources available for this report.</p>
+      {% endif %}
+    </section>
+
+    <!-- Back to Home -->
+    <footer>
+      <p><a href="/">⬅ Back to Home</a></p>
+    </footer>
+  </div>
+</body>
+</html>

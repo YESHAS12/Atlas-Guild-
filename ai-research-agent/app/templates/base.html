@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AI Research Agent</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="site-header">
+        <h1 class="site-title">
+          <a href="/">AI Research Agent</a>
+        </h1>
+        <p class="subtitle">Search · Extract · Summarize · Save</p>
+      </header>
+
+      <!-- Main content area -->
+      <main class="site-content">
+        {% block content %}{% endblock %}
+      </main>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <small>
+          Built with <strong>SerpAPI</strong> · <strong>trafilatura</strong> ·
+          <strong>OpenAI</strong> · <strong>SQLite</strong>
+        </small>
+      </footer>
+    </div>
+  </body>
+</html>

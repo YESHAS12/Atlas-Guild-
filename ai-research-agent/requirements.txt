@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+requests
+trafilatura
+pypdf
+openai
+python-dotenv
+beautifulsoup4
+jinja2

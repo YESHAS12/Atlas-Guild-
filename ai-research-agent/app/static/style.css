@@ -1,0 +1,16 @@
+body { font-family: Arial, sans-serif; background:#f7f8fb; color:#222; }
+.container { width: 900px; margin: 24px auto; background:white; padding:20px; border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,0.06); }
+header h1 { margin:0; font-size:24px; }
+.subtitle { color:#666; margin-top:6px; font-size:13px; }
+.search-box { margin-top:16px; }
+.search-box form { display:flex; gap:8px; }
+.search-box input { flex:1; padding:10px; font-size:16px; }
+.search-box button { padding:10px 16px; font-size:16px; }
+.error { margin-top:8px; color:#b00; }
+.history { margin-top:18px; }
+.history ul { list-style:none; padding:0; }
+.history li { padding:8px 0; border-bottom:1px solid #eee; }
+.history .snippet { color:#444; margin-top:4px; }
+.report pre { white-space:pre-wrap; background:#fafafa; padding:10px; border-radius:6px; }
+.meta { color:#666; font-size:13px; margin-bottom:6px; }
+.note { color:#a33; font-size:13px; }

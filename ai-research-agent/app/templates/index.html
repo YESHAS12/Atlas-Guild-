@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <!-- Search Box -->
+  <section class="search-box">
+    <form action="/search" method="post">
+      <input 
+        type="text" 
+        name="query" 
+        placeholder="e.g. Latest research on AI in education" 
+        required 
+      />
+      <button type="submit">Search &amp; Summarize</button>
+    </form>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+  </section>
+
+  <!-- History Section -->
+  <section class="history">
+    <h2>Saved Reports</h2>
+
+    {% if reports %}
+      <ul class="report-list">
+        {% for r in reports %}
+          <li class="report-item">
+            <a href="/report/{{ r.id }}">#{{ r.id }}</a>
+            <strong>{{ r.query }}</strong>
+            <span class="meta">
+              ({{ r.created_at[:19] }} | {{ r.status }})
+            </span>
+            <div class="snippet">
+              {{ r.summary[:180] }}{% if r.summary|length > 180 %}…{% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty-state">No reports yet. Run a query above.</p>
+    {% endif %}
+  </section>
+{% endblock %}
